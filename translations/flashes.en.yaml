@@ -10,3 +10,8 @@ sylius:
         disable: "Disabled."
         delete_error: "Cannot delete: the item is still in use."
         race_condition_error: "Cannot save: the item changed in the meantime. Reload the page."
+domain_refusal:
+    same_language_exception: "This is already in that language."
+    translation_exists_exception: "There is already a version in that language: \"%title%\"."
+    unknown_locale_exception: "The site is not written in \"%locale%\"."
+    has_translations_exception: "Delete its translations first (%languages%)."
