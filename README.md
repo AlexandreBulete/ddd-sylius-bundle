@@ -237,6 +237,34 @@ TwigField::create('rating', '@DddSylius/admin/grid/field/stars.html.twig')->setP
 
 Anywhere in a template: `{{ admin_status(badge) }}`, `{{ admin_stars(3.5) }}`.
 
+### Records in several languages
+
+For records stored one per language, each translation pointing to its
+original (see ddd-page-bundle, ddd-blog-bundle). Nothing shows on a site in
+one language.
+
+- **Translations card**: the resource implements
+  `TranslatableResourceInterface` (its versions as `TranslationVersion`, the
+  languages it lacks), the form adds a `TranslationsType` field with the edit
+  route, the translate route and its CSRF id.
+- **Translate action**: `TranslationStarter::start()` checks the token, runs
+  the use case given as a closure, flashes, and redirects to the new version;
+  a refused translation shows as any domain refusal.
+- **Title**: the update page of such a resource shows the language being
+  edited, and the original's title on a translation.
+- **Grid**: list the default language unless filtered, with a badge per
+  other language (online, offline, copy not translated yet, missing):
+
+  ```php
+  // Grid
+  $builder->addFilter(LocaleFilter::create($locales, 'app.locale'))
+      ->addField(TranslationsField::create('app_admin_book_update'));
+
+  // Grid provider: the criteria, then a list<TranslationBadge> per row
+  $criteria = LocaleFilter::criteria($criteria, $locales);
+  $resource->translations = TranslationCoverage::badges($id, $family, $localeCodes);
+  ```
+
 ### Sylius Resource Configuration
 
 Configure resource mapping for your bounded contexts:
