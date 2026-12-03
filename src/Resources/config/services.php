@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use AlexandreBulete\DddSyliusBundle\Admin\DomainRefusalListener;
+use AlexandreBulete\DddSyliusBundle\Admin\RefusalMessage;
 use AlexandreBulete\DddSyliusBundle\Admin\Menu\MenuBuilder;
 use AlexandreBulete\DddSyliusBundle\Admin\Menu\MenuGrouper;
 use AlexandreBulete\DddSyliusBundle\Admin\Menu\ResourcePageVoter;
@@ -15,6 +16,7 @@ use AlexandreBulete\DddSyliusBundle\Form\Type\RatingType;
 use AlexandreBulete\DddSyliusBundle\Form\Type\TranslationsType;
 use AlexandreBulete\DddSyliusBundle\Grid\GridPageResolver;
 use AlexandreBulete\DddSyliusBundle\Grid\RequestGridProviderDecorator;
+use AlexandreBulete\DddSyliusBundle\Translation\TranslationStarter;
 use Sylius\Resource\Grid\State\RequestGridProvider;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -40,7 +42,9 @@ return static function (ContainerConfigurator $container): void {
     $services->set(RatingType::class);
     $services->set(TranslationsType::class);
     $services->set(CreatableChoiceType::class);
+    $services->set(RefusalMessage::class);
     $services->set(DomainRefusalListener::class);
+    $services->set(TranslationStarter::class);
     $services->set(GridPageResolver::class);
 
     $services->set(RequestGridProviderDecorator::class)

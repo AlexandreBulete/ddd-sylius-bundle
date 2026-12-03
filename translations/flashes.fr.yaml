@@ -16,3 +16,6 @@ domain_refusal:
     translation_exists_exception: "Une version existe déjà dans cette langue : « %title% »."
     unknown_locale_exception: "Le site n'est pas rédigé dans la langue « %locale% »."
     has_translations_exception: "Supprimez d'abord ses traductions (%languages%)."
+ddd_sylius:
+    translations:
+        started: "Version %locale% créée, hors ligne : réécrivez-la puis mettez-la en ligne."

@@ -11,7 +11,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * A back-office action the domain refuses — removing a category posts still
@@ -19,10 +18,8 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * not an error page.
  *
  * On a write to a Sylius admin route, a \DomainException (anywhere in the
- * chain: a bus may wrap it) becomes an error flash and a redirect back. The
- * flash is the translation of `domain_refusal.<snake_case class name>` in the
- * `flashes` domain, with the exception's public properties as `%name%`
- * parameters; the exception message when no translation exists.
+ * chain: a bus may wrap it) becomes an error flash (see RefusalMessage) and a
+ * redirect back.
  *
  * Reads (GET) are left alone: redirecting back from a page that failed to
  * render could loop. Anything else than a \DomainException is a bug, and
@@ -33,7 +30,7 @@ final readonly class DomainRefusalListener
     private const array WRITES = ['POST', 'PUT', 'PATCH', 'DELETE'];
 
     public function __construct(
-        private ?TranslatorInterface $translator = null,
+        private RefusalMessage $messages = new RefusalMessage(),
     ) {}
 
     #[AsEventListener(event: KernelEvents::EXCEPTION, priority: 10)]
@@ -54,7 +51,7 @@ final readonly class DomainRefusalListener
             return;
         }
 
-        $session->getFlashBag()->add('error', $this->message($refusal));
+        $session->getFlashBag()->add('error', $this->messages->for($refusal));
         $event->setResponse(new RedirectResponse(self::backTo($request), Response::HTTP_SEE_OTHER));
     }
 
@@ -78,30 +75,6 @@ final readonly class DomainRefusalListener
         return null;
     }
 
-    private function message(\DomainException $refusal): string
-    {
-        if ($this->translator === null) {
-            return $refusal->getMessage();
-        }
-
-        $short = (new \ReflectionClass($refusal))->getShortName();
-        $id = 'domain_refusal.' . strtolower((string) preg_replace('/(?<!^)[A-Z]/', '_$0', $short));
-
-        $parameters = [];
-        foreach (get_object_vars($refusal) as $name => $value) {
-            if (is_scalar($value) || $value instanceof \Stringable) {
-                $parameters["%{$name}%"] = (string) $value;
-            } elseif ($value instanceof \BackedEnum) {
-                $parameters["%{$name}%"] = (string) $value->value;
-            } elseif (is_object($value) && method_exists($value, 'value') && is_scalar($scalar = $value->value())) {
-                $parameters["%{$name}%"] = (string) $scalar;
-            }
-        }
-
-        $translated = $this->translator->trans($id, $parameters, 'flashes');
-
-        return $translated === $id ? $refusal->getMessage() : $translated;
-    }
 
     /**
      * Where the click came from, on this host; the admin home otherwise.

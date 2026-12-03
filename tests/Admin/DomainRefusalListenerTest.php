@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AlexandreBulete\DddSyliusBundle\Tests\Admin;
 
 use AlexandreBulete\DddSyliusBundle\Admin\DomainRefusalListener;
+use AlexandreBulete\DddSyliusBundle\Admin\RefusalMessage;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -23,7 +24,7 @@ final class DomainRefusalListenerTest extends TestCase
         $request = $this->request('POST');
         $event = $this->event($request, new \RuntimeException('wrapped', 0, new StillUsedException('Polar', 3)));
 
-        (new DomainRefusalListener($this->translator()))($event);
+        (new DomainRefusalListener(new RefusalMessage($this->translator())))($event);
 
         $response = $event->getResponse();
         self::assertInstanceOf(RedirectResponse::class, $response);
@@ -38,7 +39,7 @@ final class DomainRefusalListenerTest extends TestCase
         $request = $this->request('DELETE');
         $event = $this->event($request, new \DomainException('Nope.'));
 
-        (new DomainRefusalListener($this->translator()))($event);
+        (new DomainRefusalListener(new RefusalMessage($this->translator())))($event);
 
         self::assertSame(['Nope.'], $this->flashes($request));
     }
@@ -46,7 +47,7 @@ final class DomainRefusalListenerTest extends TestCase
     #[Test]
     public function reads_other_sections_and_bugs_keep_their_error_page(): void
     {
-        $listener = new DomainRefusalListener($this->translator());
+        $listener = new DomainRefusalListener(new RefusalMessage($this->translator()));
 
         foreach ([
             [$this->request('GET'), new \DomainException('x')],

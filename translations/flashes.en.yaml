@@ -15,3 +15,6 @@ domain_refusal:
     translation_exists_exception: "There is already a version in that language: \"%title%\"."
     unknown_locale_exception: "The site is not written in \"%locale%\"."
     has_translations_exception: "Delete its translations first (%languages%)."
+ddd_sylius:
+    translations:
+        started: "%locale% version created, offline: rewrite it, then put it online."
