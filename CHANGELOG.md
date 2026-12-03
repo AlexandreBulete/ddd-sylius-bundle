@@ -1,3 +1,22 @@
+## [1.8.0] - 2026-12-03
+
+### 🚀 Features
+
+- A translations card for records with a version per language
+- Refusals of a translation, worded for any record
+- The action behind the translations card, shared by every bundle
+- The language being edited, and its original, in the title of a form
+- A language filter and translation badges for grids of records in several languages
+
+### 🐛 Bug Fixes
+
+- Grid parameters keyed by name, as sylius now requires
+- A translation badge read once by a screen reader
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.7.0
+- Records in several languages
 ## [1.7.0] - 2026-11-27
 
 ### 🚀 Features
