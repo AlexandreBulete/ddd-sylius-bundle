@@ -52,6 +52,15 @@ details.ddd-section:not([open]) > summary { border-bottom: 0; }
 .ddd-status--danger { background: #fde4e1; color: #a3261a; }
 .ddd-status--neutral { background: #eceff3; color: #3b4658; }
 
+/* Language badges of a grid row: green online, amber offline or still a copy,
+   struck grey missing */
+.ddd-lang { display: inline-block; padding: .0625rem .4375rem; border-radius: 999px; font-size: .6875rem; font-weight: 700; letter-spacing: .02em; line-height: 1.5; text-decoration: none; }
+a.ddd-lang:hover { filter: brightness(.95); text-decoration: none; }
+.ddd-lang--online { background: #dff3e6; color: #1a6b3a; }
+.ddd-lang--draft, .ddd-lang--untranslated { background: #fdf0d5; color: #8a5300; }
+.ddd-lang--untranslated { outline: 1px dashed #c98a1e; outline-offset: -1px; }
+.ddd-lang--missing { background: #eceff3; color: #8a93a3; text-decoration: line-through; }
+
 /* Star rating: radios highest first, laid right to left so that a star and
    those before it light up together */
 .ddd-rating { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }

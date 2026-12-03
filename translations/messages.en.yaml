@@ -22,3 +22,12 @@ ddd_sylius:
         help: "Creates an offline copy in that language, to rewrite and then put online."
         online: Online
         offline: Offline
+        column: Translations
+        all_languages: All
+        language: "%locale% version"
+        translation_of: "Translation of “%title%”"
+        state:
+            online: "%locale%: online"
+            draft: "%locale%: offline"
+            untranslated: "%locale%: copy of the original, not translated yet"
+            missing: "%locale%: no version"

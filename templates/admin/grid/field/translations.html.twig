@@ -1,0 +1,12 @@
+{# A grid column of TranslationBadge, through TranslationsField: one badge per other language. #}
+<div class="d-flex flex-wrap gap-1">
+    {% for badge in data %}
+        {% set code = badge.locale|replace({'_': '-'})|upper %}
+        {% set label = ('ddd_sylius.translations.state.' ~ badge.state.value)|trans({'%locale%': code}, 'messages') %}
+        {% if badge.id is not null %}
+            <a href="{{ path(options.vars.edit_route, {id: badge.id}) }}" class="ddd-lang ddd-lang--{{ badge.state.value }}" title="{{ label }}">{{ code }}<span class="visually-hidden"> : {{ label }}</span></a>
+        {% else %}
+            <span class="ddd-lang ddd-lang--{{ badge.state.value }}" title="{{ label }}">{{ code }}<span class="visually-hidden"> : {{ label }}</span></span>
+        {% endif %}
+    {% endfor %}
+</div>

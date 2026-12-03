@@ -23,3 +23,12 @@ ddd_sylius:
         help: "Crée une copie hors ligne dans cette langue, à réécrire puis mettre en ligne."
         online: En ligne
         offline: Hors ligne
+        column: Traductions
+        all_languages: Toutes
+        language: "Version %locale%"
+        translation_of: "Traduction de « %title% »"
+        state:
+            online: "%locale% : en ligne"
+            draft: "%locale% : hors ligne"
+            untranslated: "%locale% : copie de l'original, pas encore traduite"
+            missing: "%locale% : pas de version"
