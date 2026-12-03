@@ -29,5 +29,13 @@
     <div class="d-flex flex-wrap gap-3 align-items-center ddd-title">
         {{ header.h1(title is not null ? title : 'sylius.ui.edit'|trans ~ ' ' ~ singular_name|trans, icon, subheader|trans) }}
         {% if record is not null %}{{ admin_status(record.adminStatus) }}{% endif %}
+        {# Which language is being edited, on a multilingual site (versions are listed only there). #}
+        {% set versions = resource is not null and resource.translationVersions is defined ? resource.translationVersions : [] %}
+        {% for version in versions|filter(v => v.current) %}
+            <span class="ddd-status ddd-status--info">{{ 'ddd_sylius.translations.language'|trans({'%locale%': version.locale|replace({'_': '-'})|upper}, 'messages') }}</span>
+        {% endfor %}
     </div>
+    {% if versions is not empty and not (versions|first).current %}
+        <p class="text-secondary small mt-1 mb-0">{{ 'ddd_sylius.translations.translation_of'|trans({'%title%': (versions|first).title}, 'messages') }}</p>
+    {% endif %}
 </div>
