@@ -76,3 +76,40 @@
         {%- endif %}
     </select>
 {%- endblock ddd_creatable_choice_widget -%}
+
+{# The translations card (TranslationsType): a record's versions, and a button
+   per language it is not written in yet. The buttons post to their own action
+   through `formaction`: a form cannot hold another. #}
+{%- block ddd_translations_widget -%}
+    {% if subject_id is null %}
+        <p class="text-secondary small mb-0">{{ 'ddd_sylius.translations.save_first'|trans({}, 'messages') }}</p>
+    {% else %}
+        <ul class="list-unstyled mb-2">
+            {% for version in versions %}
+                <li class="d-flex align-items-center gap-2 py-1">
+                    <span class="badge bg-secondary-lt text-uppercase">{{ version.locale|replace({'_': '-'}) }}</span>
+                    {% if version.current %}
+                        <strong class="text-truncate">{{ version.title }}</strong>
+                    {% else %}
+                        <a class="text-truncate" href="{{ path(edit_route, {id: version.id}) }}">{{ version.title }}</a>
+                    {% endif %}
+                    <span class="ms-auto small {{ version.published ? 'text-success' : 'text-secondary' }}">
+                        {{ (version.published ? 'ddd_sylius.translations.online' : 'ddd_sylius.translations.offline')|trans({}, 'messages') }}
+                    </span>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if missing_locales is not empty %}
+            <div class="d-flex flex-wrap gap-2">
+                {% for locale in missing_locales %}
+                    <button type="submit" class="btn btn-sm btn-outline-primary" formnovalidate formmethod="post"
+                            formaction="{{ path(translate_route, {id: subject_id, locale: locale}) }}"
+                            name="_translate_token" value="{{ csrf_token(csrf_id) }}">
+                        {{ 'ddd_sylius.translations.create'|trans({'%locale%': locale|replace({'_': '-'})|upper}, 'messages') }}
+                    </button>
+                {% endfor %}
+            </div>
+            <p class="text-secondary small mt-2 mb-0">{{ 'ddd_sylius.translations.help'|trans({}, 'messages') }}</p>
+        {% endif %}
+    {% endif %}
+{%- endblock -%}

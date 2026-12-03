@@ -16,3 +16,9 @@ ddd_sylius:
     rating:
         none: No rating
         clear: Clear rating
+    translations:
+        save_first: "Save first: only existing content can be translated."
+        create: "Create the %locale% version"
+        help: "Creates an offline copy in that language, to rewrite and then put online."
+        online: Online
+        offline: Offline

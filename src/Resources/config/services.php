@@ -12,6 +12,7 @@ use AlexandreBulete\DddSyliusBundle\Form\Extension\SectionExtension;
 use AlexandreBulete\DddSyliusBundle\Form\Extension\SwitchExtension;
 use AlexandreBulete\DddSyliusBundle\Form\Type\CreatableChoiceType;
 use AlexandreBulete\DddSyliusBundle\Form\Type\RatingType;
+use AlexandreBulete\DddSyliusBundle\Form\Type\TranslationsType;
 use AlexandreBulete\DddSyliusBundle\Grid\GridPageResolver;
 use AlexandreBulete\DddSyliusBundle\Grid\RequestGridProviderDecorator;
 use Sylius\Resource\Grid\State\RequestGridProvider;
@@ -37,6 +38,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(AffixExtension::class);
     $services->set(SwitchExtension::class);
     $services->set(RatingType::class);
+    $services->set(TranslationsType::class);
     $services->set(CreatableChoiceType::class);
     $services->set(DomainRefusalListener::class);
     $services->set(GridPageResolver::class);

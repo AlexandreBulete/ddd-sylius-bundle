@@ -17,3 +17,9 @@ ddd_sylius:
     rating:
         none: Pas de note
         clear: Effacer la note
+    translations:
+        save_first: "Enregistrez d'abord : on traduit un contenu qui existe."
+        create: "Créer la version %locale%"
+        help: "Crée une copie hors ligne dans cette langue, à réécrire puis mettre en ligne."
+        online: En ligne
+        offline: Hors ligne
