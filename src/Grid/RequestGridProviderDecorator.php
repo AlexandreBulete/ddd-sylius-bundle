@@ -48,7 +48,7 @@ final readonly class RequestGridProviderDecorator implements ProviderInterface
             return $context;
         }
 
-        $query = $request->query->all();
+        $query = self::named($request->query->all());
         $definition = $this->gridProvider->get($grid);
         $parameters = new Parameters($query);
 
@@ -65,5 +65,25 @@ final readonly class RequestGridProviderDecorator implements ProviderInterface
         }
 
         return $context->with(new RequestOption($request->duplicate($normalised)));
+    }
+
+    /**
+     * Sylius' grid parameters are keyed by name: a numeric key (`?0=x`) is
+     * not one of them.
+     *
+     * @param array<mixed> $query
+     *
+     * @return array<string, mixed>
+     */
+    private static function named(array $query): array
+    {
+        $named = [];
+        foreach ($query as $key => $value) {
+            if (\is_string($key)) {
+                $named[$key] = $value;
+            }
+        }
+
+        return $named;
     }
 }

@@ -116,6 +116,11 @@ final class RecordingProvider implements ProviderInterface
      */
     public function query(): array
     {
-        return null === $this->request ? [] : $this->request->query->all();
+        $query = [];
+        foreach (null === $this->request ? [] : $this->request->query->all() as $key => $value) {
+            $query[(string) $key] = $value;
+        }
+
+        return $query;
     }
 }
