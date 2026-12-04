@@ -1,3 +1,12 @@
+## [1.9.0] - 2026-12-04
+
+### 🚀 Features
+
+- Content checks in the back office
+
+### 📚 Documentation
+
+- Update CHANGELOG.md for 1.8.0
 ## [1.8.0] - 2026-12-03
 
 ### 🚀 Features
