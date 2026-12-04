@@ -61,6 +61,19 @@ a.ddd-lang:hover { filter: brightness(.95); text-decoration: none; }
 .ddd-lang--untranslated { outline: 1px dashed #c98a1e; outline-offset: -1px; }
 .ddd-lang--missing { background: #eceff3; color: #8a93a3; text-decoration: line-through; }
 
+/* Content checks (ContentChecks): a count colored by the worst check, and the
+   list of the edition screen with a mark per status */
+.ddd-check { display: inline-block; padding: .0625rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.ddd-check--ok { background: #dff3e6; color: #1a6b3a; }
+.ddd-check--review { background: #fdf0d5; color: #8a5300; }
+.ddd-check--missing { background: #fde2e1; color: #a1251b; }
+.ddd-checks__list { display: grid; gap: .5rem; }
+.ddd-checks__item { position: relative; padding-left: 1.5rem; }
+.ddd-checks__item::before { position: absolute; left: 0; width: 1.125rem; text-align: center; font-weight: 700; }
+.ddd-checks__item--ok::before { content: "✓"; color: #1a6b3a; }
+.ddd-checks__item--review::before { content: "!"; color: #8a5300; }
+.ddd-checks__item--missing::before { content: "✕"; color: #a1251b; }
+
 /* Star rating: radios highest first, laid right to left so that a star and
    those before it light up together */
 .ddd-rating { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }

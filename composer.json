@@ -10,8 +10,8 @@
     ],
     "require": {
         "php": "^8.4",
-        "alexandrebulete/ddd-foundation": "^1.8",
-        "alexandrebulete/ddd-symfony-bundle": "^1.5",
+        "alexandrebulete/ddd-foundation": "^1.9",
+        "alexandrebulete/ddd-symfony-bundle": "^1.9",
         "knplabs/knp-menu-bundle": "^3.4",
         "sylius/resource-bundle": "^1.13",
         "sylius/grid-bundle": "^1.13",

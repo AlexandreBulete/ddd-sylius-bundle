@@ -1,0 +1,24 @@
+{#
+ # The checks of the content being edited (ADR: explicit checks, no score):
+ # each with its status and why, the ones to review first.
+ #}
+{% if checks is not null and checks.total > 0 %}
+    <section class="card ddd-section ddd-checks" id="section-checks">
+        <div class="card-header ddd-section__header">
+            <span>
+                <h2 class="card-title">{{ 'ddd.checks.title'|trans({}, 'messages') }}
+                    <span class="ddd-check ddd-check--{{ checks.status.value }} ms-1">{{ checks.passed }}/{{ checks.total }}</span>
+                </h2>
+                <span class="ddd-section__help">{{ 'ddd.checks.help'|trans({}, 'messages') }}</span>
+            </span>
+        </div>
+        <ul class="list-unstyled card-body mb-0 ddd-checks__list">
+            {% for check in checks.toReview|merge(checks.checks|filter(c => c.ok)) %}
+                <li class="ddd-checks__item ddd-checks__item--{{ check.status.value }}">
+                    <span class="visually-hidden">{{ ('ddd.checks.status.' ~ check.status.value)|trans({}, 'messages') }} :</span>
+                    {{ check.message|trans(check.parameters, 'messages') }}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endif %}

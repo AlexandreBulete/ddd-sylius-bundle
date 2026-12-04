@@ -1,0 +1,9 @@
+{# A grid column of ContentChecks, through ChecksField: "7/9", the ones to review on hover. #}
+{% if data is not null and data.total > 0 %}
+    {% set lines = data.toReview|map(check => check.message|trans(check.parameters, 'messages'))|join(' · ') %}
+    {% set summary = 'ddd.checks.summary'|trans({'%passed%': data.passed, '%total%': data.total}, 'messages') %}
+    <span class="ddd-check ddd-check--{{ data.status.value }}" title="{{ lines ?: summary }}">
+        <span aria-hidden="true">{{ data.passed }}/{{ data.total }}</span>
+        <span class="visually-hidden">{{ summary }}{% if lines %} : {{ lines }}{% endif %}</span>
+    </span>
+{% endif %}

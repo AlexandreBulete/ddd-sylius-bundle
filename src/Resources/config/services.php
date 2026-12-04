@@ -8,6 +8,7 @@ use AlexandreBulete\DddSyliusBundle\Admin\Menu\MenuBuilder;
 use AlexandreBulete\DddSyliusBundle\Admin\Menu\MenuGrouper;
 use AlexandreBulete\DddSyliusBundle\Admin\Menu\ResourcePageVoter;
 use AlexandreBulete\DddSyliusBundle\Admin\Twig\AdminViewExtension;
+use AlexandreBulete\DddSyliusBundle\Admin\Twig\ContentChecksExtension;
 use AlexandreBulete\DddSyliusBundle\Form\Extension\AffixExtension;
 use AlexandreBulete\DddSyliusBundle\Form\Extension\SectionExtension;
 use AlexandreBulete\DddSyliusBundle\Form\Extension\SwitchExtension;
@@ -36,6 +37,7 @@ return static function (ContainerConfigurator $container): void {
     $services->set(ResourcePageVoter::class)
         ->tag('knp_menu.voter');
     $services->set(AdminViewExtension::class);
+    $services->set(ContentChecksExtension::class);
     $services->set(SectionExtension::class);
     $services->set(AffixExtension::class);
     $services->set(SwitchExtension::class);

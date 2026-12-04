@@ -265,6 +265,31 @@ one language.
   $resource->translations = TranslationCoverage::badges($id, $family, $localeCodes);
   ```
 
+### Content checks
+
+A content's checks (`FindContentChecksQuery`, from `ddd-foundation`: each
+check ok, to review or missing, with why — no score) shown in the back
+office. The resource names its content:
+
+```php
+final class PostResource implements ResourceInterface, CheckedResourceInterface
+{
+    public ?ContentChecks $checks = null; // filled by the grid provider
+
+    public function checkKind(): string { return PostChecker::KIND; }
+    public function checkId(): ?string { return $this->id; }
+}
+```
+
+- **Edition screen**: a **Checks** card, at the top of the side column of a
+  form in cards (else after the main one), the ones to review first.
+- **List**: `ChecksField::create()` shows their count ("7/9"), colored by the
+  worst, the ones to review on hover. The grid provider asks for the whole
+  page at once and fills each resource's `checks`.
+
+The messages of the shared checks (`ddd.checks.text.*`,
+`ddd.checks.translation.*`) are translated here; a module translates its own.
+
 ### Sylius Resource Configuration
 
 Configure resource mapping for your bounded contexts:

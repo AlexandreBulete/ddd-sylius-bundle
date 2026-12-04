@@ -6,6 +6,7 @@
 {% set form = hookable_metadata.context.form %}
 {% form_theme form '@DddSylius/form/admin.html.twig' %}
 {% set layout = form.vars.admin_layout|default(null) %}
+{% set checks = admin_content_checks(form.vars.data|default(null)) %}
 
 {% macro card(form, section) %}
     {% set title = section.label is not same as(false) and section.label is not null
@@ -66,9 +67,11 @@
     {% set has_side = layout.side is not empty %}
     <div class="{{ has_side ? 'col-lg-8' : 'col-12 col-xl-10' }} ddd-column">
         {% for section in layout.main %}{{ _self.card(form, section) }}{% endfor %}
+        {% if not has_side %}{% include '@DddSylius/admin/checks/card.html.twig' %}{% endif %}
     </div>
     {% if has_side %}
         <div class="col-lg-4 ddd-column">
+            {% include '@DddSylius/admin/checks/card.html.twig' %}
             {% for section in layout.side %}{{ _self.card(form, section) }}{% endfor %}
         </div>
     {% endif %}

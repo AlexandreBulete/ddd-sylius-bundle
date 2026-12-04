@@ -31,3 +31,29 @@ ddd_sylius:
             draft: "%locale%: offline"
             untranslated: "%locale%: copy of the original, not translated yet"
             missing: "%locale%: no version"
+ddd:
+    checks:
+        title: Checks
+        help: "What this content lacks, worked out on every display. Nothing prevents publishing."
+        column: Checks
+        summary: "%passed% of %total% checks pass"
+        status:
+            ok: OK
+            review: To review
+            missing: Missing
+        text:
+            empty: "The text is empty."
+            short: "Short text: %count% words, %min% advised."
+            words: "%count% words."
+            alt_ok: "Every picture has a text alternative."
+            alt_missing: "Pictures without a text alternative: %count%. It describes the picture to whoever cannot see it."
+            internal_link_ok: "At least one link to another page of the site."
+            internal_link_missing: "No link to another page of the site (an address starting with /)."
+        translation:
+            versions_ok: "A version in every language."
+            versions_missing: "No version in %languages%."
+            untranslated: "Version not translated yet (same title as the original): %languages%."
+            offline: "Version offline while the original is online: %languages%."
+            translated: "Translated."
+            same_title: "Not translated yet: same title as the original."
+            original_online: "Offline, while the original is online."

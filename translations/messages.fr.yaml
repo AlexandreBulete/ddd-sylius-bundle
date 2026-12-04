@@ -32,3 +32,29 @@ ddd_sylius:
             draft: "%locale% : hors ligne"
             untranslated: "%locale% : copie de l'original, pas encore traduite"
             missing: "%locale% : pas de version"
+ddd:
+    checks:
+        title: Contrôles
+        help: "Ce qui manque à ce contenu, recalculé à chaque affichage. Rien n'empêche de publier."
+        column: Contrôles
+        summary: "%passed% contrôles sur %total% passent"
+        status:
+            ok: OK
+            review: À revoir
+            missing: Manquant
+        text:
+            empty: "Le texte est vide."
+            short: "Texte court : %count% mots, %min% conseillés."
+            words: "%count% mots."
+            alt_ok: "Chaque image a un texte alternatif."
+            alt_missing: "Images sans texte alternatif : %count%. Il décrit l'image à qui ne la voit pas."
+            internal_link_ok: "Au moins un lien vers une autre page du site."
+            internal_link_missing: "Aucun lien vers une autre page du site (une adresse qui commence par /)."
+        translation:
+            versions_ok: "Une version dans chaque langue."
+            versions_missing: "Pas de version en %languages%."
+            untranslated: "Version pas encore traduite (même titre que l'original) : %languages%."
+            offline: "Version hors ligne alors que l'original est en ligne : %languages%."
+            translated: "Traduite."
+            same_title: "Pas encore traduite : même titre que l'original."
+            original_online: "Hors ligne, alors que l'original est en ligne."
